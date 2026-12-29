@@ -26,5 +26,6 @@ public final class SwiftstringEvents {
 
     /** Called after /swiftstring set or reload. */
     public static void settingsChanged(MinecraftServer server) {
+        SwiftstringSync.sendToAll(server);
     }
 }

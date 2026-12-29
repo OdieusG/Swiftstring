@@ -6,9 +6,13 @@
   "mixins": [
     "CrossbowItemAccessor",
     "CrossbowItemMixin",
-    "LivingEntityMixin"
+    "LivingEntityMixin",
+    "PlayerListMixin"
   ],
-  "client": [],
+  "client": [
+    "client.ClientCommonPacketListenerImplMixin",
+    "client.ClientPacketListenerMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

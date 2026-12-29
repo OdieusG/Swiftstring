@@ -9,6 +9,14 @@ A Minecraft mod for Paper, Fabric, NeoForge and Forge (Minecraft 1.21.1 to 26.4.
 - A crossbow loads the moment it is charged, while the player still holds it, as in Minecraft 1.21.5 and later (on Fabric, NeoForge and Forge this also applies to 1.21.1 to 1.21.4).
 - Only players are affected; skeletons and pillagers keep their vanilla timing.
 
+## What players see
+
+Players don't need the mod. Its timing is decided by the server, so a full-power arrow and a loaded crossbow come sooner for everyone.
+
+- **Players without the mod:** the bow still looks like it pulls back at vanilla speed. A crossbow shows its pull at vanilla speed and then switches to the loaded look at the set time.
+- **Players who also install the mod (Fabric, NeoForge or Forge, same jar as the server's):** the pulled-back bow, the zoom while drawing and the crossbow's pull all animate at the server's speed. The server tells them its settings when they join and whenever an operator changes them (turn this off with `sync_to_clients = false`). On a server without Swiftstring they see vanilla animations.
+- **Single player:** the same as installing the mod.
+
 ## Configuration
 
 Fabric, NeoForge and Forge create `config/swiftstring.toml`. Paper creates `plugins/Swiftstring/config.toml`.
