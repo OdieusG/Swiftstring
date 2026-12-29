@@ -1,0 +1,29 @@
+{
+  "description": "Swiftstring (crossbow)",
+  "supported_items": "#swiftstring:none",
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": {
+    "base": 255,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 255,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 255,
+  "slots": [
+    "mainhand",
+    "offhand"
+  ],
+  "effects": {
+    "minecraft:crossbow_charge_time": {
+      "type": "minecraft:add",
+      "value": {
+        "type": "minecraft:linear",
+        "base": -1.2475,
+        "per_level_above_first": 0.05
+      }
+    }
+  }
+}

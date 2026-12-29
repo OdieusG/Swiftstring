@@ -1,0 +1,10 @@
+name: ${plugin_name}
+version: ${mod_version}
+main: io.github.odieusg.swiftstring.paper.PaperEntrypoint
+bootstrapper: io.github.odieusg.swiftstring.paper.PaperBootstrap
+description: Faster bow and crossbow draw.
+api-version: '1.21'
+permissions:
+  ${mod_id}.admin:
+    description: Use /${mod_id}.
+    default: op
