@@ -37,8 +37,12 @@ tasks.processResources {
         "mod_version" to modVersion
     )
     inputs.properties(properties)
-    filesMatching("plugin.yml") {
+    filesMatching("paper-plugin.yml") {
         expand(properties)
+    }
+    // The hidden crossbow enchantment's data pack, which the plugin writes into the world folder.
+    from(rootProject.file("src/main/resources/data")) {
+        into("swiftstring-datapack/data")
     }
 }
 

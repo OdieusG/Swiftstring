@@ -37,6 +37,22 @@ public final class DrawMath {
         return Math.max(1, scaled);
     }
 
+    /** Lowest and highest level an enchantment can have on an item. */
+    public static final int MIN_LEVEL = 1;
+    public static final int MAX_LEVEL = 255;
+    /** Level of swiftstring:crossbow_charge that changes the charge time by 0 ticks (its data pack file matches). */
+    public static final int CROSSBOW_LEVEL_FOR_NO_CHANGE = 51;
+
+    /**
+     * Level of the hidden swiftstring:crossbow_charge enchantment that turns a crossbow charging in
+     * {@code vanillaTicks} into one charging in {@code targetTicks}. Each level is one tick; the data
+     * pack adds half a tick so rounding never lands on the wrong side. 0 means it can't be done.
+     */
+    public static int crossbowLevel(int vanillaTicks, int targetTicks) {
+        int level = targetTicks - vanillaTicks + CROSSBOW_LEVEL_FOR_NO_CHANGE;
+        return level < MIN_LEVEL || level > MAX_LEVEL ? 0 : level;
+    }
+
     /** Vanilla bow power for whole ticks held, copied from BowItem.getPowerForTime. */
     public static float bowPower(int heldTicks) {
         float pow = heldTicks / 20.0F;

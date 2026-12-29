@@ -34,11 +34,25 @@ class DrawMathTest {
     @Test
     void drawTimesTravelAsText() {
         DrawTimes times = new DrawTimes(10, 12);
-        assertEquals("1;10;12", times.encode());
+        assertEquals("1;10;12;0", times.encode());
+        assertEquals(new DrawTimes(10, 12, true), DrawTimes.decode("1;10;12;1"));
+        // Older form without the mobs flag still reads.
+        assertEquals(times, DrawTimes.decode("1;10;12"));
         assertEquals(times, DrawTimes.decode(times.encode()));
         assertEquals(DrawTimes.VANILLA, DrawTimes.decode("garbage"));
         assertEquals(DrawTimes.VANILLA, DrawTimes.decode("2;10;12"));
         assertEquals(DrawTimes.VANILLA, DrawTimes.decode("1;0;12"));
         assertEquals(DrawTimes.VANILLA, DrawTimes.decode(null));
+    }
+
+    @Test
+    void crossbowEnchantmentLevelsAreOneTickApart() {
+        // Level 51 changes nothing; each level above or below is one tick.
+        assertEquals(51, DrawMath.crossbowLevel(25, 25));
+        assertEquals(38, DrawMath.crossbowLevel(25, 12));
+        assertEquals(46, DrawMath.crossbowLevel(10, 5));
+        assertEquals(226, DrawMath.crossbowLevel(25, 200));
+        // Out of the 1 to 255 range an item allows: not possible.
+        assertEquals(0, DrawMath.crossbowLevel(80, 20));
     }
 }

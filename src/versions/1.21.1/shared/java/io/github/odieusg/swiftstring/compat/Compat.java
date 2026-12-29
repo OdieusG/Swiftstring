@@ -3,6 +3,10 @@ package io.github.odieusg.swiftstring.compat;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.enchantment.Enchantment;
 
 import java.util.function.Predicate;
 
@@ -22,5 +26,9 @@ public final class Compat {
 
     public static ArgumentType<String> greedyString() {
         return StringArgumentType.greedyString();
+    }
+
+    public static ResourceKey<Enchantment> enchantmentKey(String namespace, String path) {
+        return ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(namespace, path));
     }
 }

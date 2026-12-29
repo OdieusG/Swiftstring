@@ -7,15 +7,17 @@ A Minecraft mod for Paper, Fabric, NeoForge and Forge (Minecraft 1.21.1 to 26.4.
 - **Bows:** a full-power shot after `bow_draw_ticks` instead of vanilla's 20 ticks (1 second). Default: 10 ticks (half a second).
 - **Crossbows:** loaded after `crossbow_charge_ticks` instead of vanilla's 25 ticks (1.25 seconds). Default: 12 ticks. Quick Charge still makes it faster by the same share as in vanilla.
 - A crossbow loads the moment it is charged, while the player still holds it, as in Minecraft 1.21.5 and later (on Fabric, NeoForge and Forge this also applies to 1.21.1 to 1.21.4).
-- Only players are affected; skeletons and pillagers keep their vanilla timing.
+- Only players are affected by default; skeletons, pillagers and other mobs shoot at vanilla speed. Set `affect_mobs = true` to speed them up too.
 
 ## What players see
 
 Players don't need the mod. Its timing is decided by the server, so a full-power arrow and a loaded crossbow come sooner for everyone.
 
-- **Players without the mod:** the bow still looks like it pulls back at vanilla speed. A crossbow shows its pull at vanilla speed and then switches to the loaded look at the set time.
+- **Players without the mod:** the bow still looks like it pulls back at vanilla speed. On Minecraft 1.21.5 and later the crossbow's pull speeds up too: while a player charges it, Swiftstring puts a hidden enchantment on it that changes Minecraft's own charge time (every client reads that), and takes it off as soon as the charge ends. Turn this off with `crossbow_pull_for_everyone = false`. On 1.21.1 to 1.21.4, and with it off, the crossbow pulls at vanilla speed and switches to the loaded look at the set time.
 - **Players who also install the mod (Fabric, NeoForge or Forge, same jar as the server's):** the pulled-back bow, the zoom while drawing and the crossbow's pull all animate at the server's speed. The server tells them its settings when they join and whenever an operator changes them (turn this off with `sync_to_clients = false`). On a server without Swiftstring they see vanilla animations.
 - **Single player:** the same as installing the mod.
+
+A note on the hidden enchantment: it is only on a crossbow while a player charges it. If the server stops in the middle of a charge, that one crossbow keeps it until its owner next plays; if Swiftstring is removed before then, Minecraft can't read that enchantment on that crossbow. On Paper, the plugin writes a small data pack (`datapacks/swiftstring`) into the world folder for it.
 
 ## Configuration
 
@@ -27,6 +29,8 @@ enabled = true
 bow_draw_ticks = 10
 crossbow_charge_ticks = 12
 sync_to_clients = true
+crossbow_pull_for_everyone = true
+affect_mobs = false
 ```
 
 Operators can see every setting with `/swiftstring`, change one with `/swiftstring set <section.key> <value>` (for example `/swiftstring set swiftstring.bow_draw_ticks 8`) and reload the file with `/swiftstring reload`. Changes apply immediately; invalid values are rejected without replacing the current configuration. 20 ticks = 1 second.

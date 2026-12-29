@@ -6,8 +6,10 @@
   "mixins": [
     "CrossbowItemAccessor",
     "CrossbowItemMixin",
+    "ItemEntityMixin",
     "LivingEntityMixin",
-    "PlayerListMixin"
+    "PlayerListMixin",
+    "ServerPlayerMixin"
   ],
   "client": [
     "client.ClientCommonPacketListenerImplMixin",

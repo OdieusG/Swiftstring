@@ -7,7 +7,6 @@ import io.github.odieusg.swiftstring.core.Swiftstring;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
-import org.bukkit.command.PluginCommand;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -31,14 +30,30 @@ public final class PaperEntrypoint extends JavaPlugin implements TabExecutor {
                     + " config could not be loaded, using defaults until it is fixed and reloaded: " + configError);
         }
         settings = new SwiftSettings(config);
-        getServer().getScheduler().runTaskTimer(this, new PaperDrawTask(settings, getServer()), 1L, 1L);
+        PaperCrossbowPull crossbowPull = new PaperCrossbowPull(settings, getServer());
+        getServer().getPluginManager().registerEvents(crossbowPull, this);
+        getServer().getScheduler().runTaskTimer(this, new PaperDrawTask(settings, getServer(), crossbowPull), 1L, 1L);
 
-        PluginCommand command = getCommand(Swiftstring.MOD_ID);
-        if (command == null) {
-            throw new IllegalStateException(Swiftstring.MOD_ID + " command is missing from plugin.yml");
+        // A Paper plugin (paper-plugin.yml, needed for the data pack bootstrapper) registers its command itself.
+        getServer().getCommandMap().register(Swiftstring.MOD_ID, new SwiftstringCommand());
+    }
+
+    private final class SwiftstringCommand extends Command {
+        SwiftstringCommand() {
+            super(Swiftstring.MOD_ID, "Show or change " + Swiftstring.MOD_NAME + " settings.",
+                    "/" + Swiftstring.MOD_ID + " [set <key> <value> | reload]", List.of());
+            setPermission(Swiftstring.MOD_ID + ".admin");
         }
-        command.setExecutor(this);
-        command.setTabCompleter(this);
+
+        @Override
+        public boolean execute(CommandSender sender, String label, String[] arguments) {
+            return onCommand(sender, this, label, arguments);
+        }
+
+        @Override
+        public List<String> tabComplete(CommandSender sender, String alias, String[] arguments) {
+            return onTabComplete(sender, this, alias, arguments);
+        }
     }
 
     SwiftSettings settings() {

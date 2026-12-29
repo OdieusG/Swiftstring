@@ -13,10 +13,12 @@ public final class SwiftSettings {
     public int bowDrawTicks() { return integer("bow_draw_ticks"); }
     public int crossbowChargeTicks() { return integer("crossbow_charge_ticks"); }
     public boolean syncToClients() { return bool("sync_to_clients"); }
+    public boolean crossbowPullForEveryone() { return bool("crossbow_pull_for_everyone"); }
+    public boolean affectMobs() { return bool("affect_mobs"); }
 
     /** The values a client needs, or {@link DrawTimes#VANILLA} when the feature is off. */
     public DrawTimes drawTimes() {
-        return enabled() ? new DrawTimes(bowDrawTicks(), crossbowChargeTicks()) : DrawTimes.VANILLA;
+        return enabled() ? new DrawTimes(bowDrawTicks(), crossbowChargeTicks(), affectMobs()) : DrawTimes.VANILLA;
     }
 
     private boolean bool(String key) {

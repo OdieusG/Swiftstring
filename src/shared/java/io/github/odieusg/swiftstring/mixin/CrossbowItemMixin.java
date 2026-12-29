@@ -1,5 +1,6 @@
 package io.github.odieusg.swiftstring.mixin;
 
+import io.github.odieusg.swiftstring.CrossbowPull;
 import io.github.odieusg.swiftstring.SwiftstringRuntime;
 import io.github.odieusg.swiftstring.core.DrawMath;
 import io.github.odieusg.swiftstring.core.DrawTimes;
@@ -22,16 +23,20 @@ import java.util.Optional;
 /**
  * Faster crossbow charge. getChargeDuration decides when a player's crossbow loads (server) and,
  * on a client, how fast the crossbow model and first-person crossbow pull back. Quick Charge is
- * already in vanilla's number, so it keeps its share.
+ * already in vanilla's number, so it keeps its share. Mobs only when affect_mobs is on.
  */
 @Mixin(CrossbowItem.class)
 public abstract class CrossbowItemMixin {
     @Inject(method = "getChargeDuration", at = @At("RETURN"), cancellable = true)
     private static void swiftstring$fasterCharge(ItemStack crossbow, LivingEntity user, CallbackInfoReturnable<Integer> cir) {
-        if (!(user instanceof Player) || !(crossbow.getItem() instanceof CrossbowItem)) {
+        // With the hidden enchantment on, vanilla's number already is the faster one.
+        if (user == null || !(crossbow.getItem() instanceof CrossbowItem) || CrossbowPull.has(crossbow)) {
             return;
         }
         DrawTimes times = SwiftstringRuntime.times(user.level().isClientSide());
+        if (!times.appliesTo(user instanceof Player)) {
+            return;
+        }
         cir.setReturnValue(DrawMath.scaledCrossbowCharge(cir.getReturnValue(), times.crossbowChargeTicks()));
     }
 
