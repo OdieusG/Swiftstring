@@ -35,7 +35,7 @@ crossbow_hold_to_fire = false
 affect_mobs = false
 ```
 
-Operators can see every setting with `/swiftstring`, change one with `/swiftstring set <section.key> <value>` (for example `/swiftstring set swiftstring.bow_draw_ticks 8`) and reload the file with `/swiftstring reload`. Changes apply immediately; invalid values are rejected without replacing the current configuration. 20 ticks = 1 second.
+Anyone can check whether Swiftstring is on, and its bow and crossbow times, with `/swiftstring status` (it also works in single player without cheats); the server log shows the same line at start-up. Operators can see every setting with `/swiftstring`, change one with `/swiftstring set <section.key> <value>` (for example `/swiftstring set swiftstring.bow_draw_ticks 8`) and reload the file with `/swiftstring reload`. Changes apply immediately; invalid values are rejected without replacing the current configuration. 20 ticks = 1 second.
 
 ## Downloads
 

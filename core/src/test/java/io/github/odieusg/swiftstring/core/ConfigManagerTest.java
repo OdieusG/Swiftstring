@@ -109,4 +109,22 @@ class ConfigManagerTest {
         config.loadOrCreate();
         assertThrows(ConfigException.class, () -> config.set(key, value));
     }
+
+    @Test
+    void statusLineSaysOnOrOffAndTheTimes() throws Exception {
+        Path file = directory.resolve("status.toml");
+        ConfigManager config = new ConfigManager(file);
+        assertNull(config.loadOrCreate());
+        SwiftSettings settings = new SwiftSettings(config);
+        assertEquals("Swiftstring is ON. Bow draw 4 ticks (vanilla 20), crossbow charge 2 ticks (vanilla 25), "
+                + "hold-to-fire off, mobs at normal speed.", settings.statusLine(null));
+        config.set("swiftstring.crossbow_charge_ticks", "1");
+        config.set("swiftstring.crossbow_hold_to_fire", "true");
+        assertTrue(settings.statusLine(null).contains("crossbow charge 1 tick (vanilla 25), hold-to-fire on"));
+        config.set("swiftstring.enabled", "false");
+        String off = settings.statusLine(null);
+        assertTrue(off.startsWith("Swiftstring is OFF"), off);
+        assertTrue(off.contains("/swiftstring set swiftstring.enabled true"), off);
+        assertTrue(settings.statusLine("broken").endsWith("See the server log."));
+    }
 }

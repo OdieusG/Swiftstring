@@ -5,6 +5,9 @@ bootstrapper: io.github.odieusg.swiftstring.paper.PaperBootstrap
 description: Faster bow draw and crossbow charge.
 api-version: '1.21'
 permissions:
+  ${mod_id}.status:
+    description: Use /${mod_id} status to see whether ${plugin_name} is on.
+    default: true
   ${mod_id}.admin:
-    description: Use /${mod_id}.
+    description: See every setting and use /${mod_id} set and reload.
     default: op

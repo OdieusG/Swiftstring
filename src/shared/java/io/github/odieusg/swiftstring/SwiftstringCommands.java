@@ -5,6 +5,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import io.github.odieusg.swiftstring.compat.Compat;
 import io.github.odieusg.swiftstring.core.ConfigException;
 import io.github.odieusg.swiftstring.core.ConfigManager;
+import io.github.odieusg.swiftstring.core.SwiftSettings;
 import io.github.odieusg.swiftstring.core.Swiftstring;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -14,7 +15,11 @@ import net.minecraft.server.MinecraftServer;
 import java.io.IOException;
 import java.util.function.Consumer;
 
-/** /swiftstring (show settings), /swiftstring set &lt;key&gt; &lt;value&gt; and /swiftstring reload, operators only. */
+/**
+ * /swiftstring and /swiftstring status show whether Swiftstring is on, for everyone (single
+ * player without cheats too); operators also see every setting. /swiftstring set &lt;key&gt; &lt;value&gt;
+ * and /swiftstring reload are for operators only.
+ */
 public final class SwiftstringCommands {
     private SwiftstringCommands() {
     }
@@ -24,7 +29,8 @@ public final class SwiftstringCommands {
             ConfigManager config,
             Consumer<String> logger
     ) {
-        LiteralArgumentBuilder<CommandSourceStack> setCommand = Commands.literal("set");
+        LiteralArgumentBuilder<CommandSourceStack> setCommand = Commands.literal("set")
+                .requires(Compat.operatorRequirement());
         for (String key : ConfigManager.keys()) {
             setCommand.then(Commands.literal(key)
                     .then(Commands.argument("value", Compat.greedyString())
@@ -37,20 +43,36 @@ public final class SwiftstringCommands {
                             ))));
         }
         dispatcher.register(Commands.literal(Swiftstring.MOD_ID)
-                .requires(Compat.operatorRequirement())
                 .executes(context -> show(context.getSource(), config))
+                .then(Commands.literal("status")
+                        .executes(context -> status(context.getSource(), config)))
                 .then(setCommand)
                 .then(Commands.literal("reload")
+                        .requires(Compat.operatorRequirement())
                         .executes(context -> reload(context.getSource(), config))));
     }
 
+    /** Status for everyone, plus every setting for operators. */
     private static int show(CommandSourceStack source, ConfigManager config) {
-        StringBuilder text = new StringBuilder(Swiftstring.MOD_NAME + " settings:");
+        if (!Compat.isOperator(source)) {
+            return status(source, config);
+        }
+        StringBuilder text = new StringBuilder(statusLine(config)).append('\n')
+                .append(Swiftstring.MOD_NAME).append(" settings:");
         for (String key : ConfigManager.keys()) {
             text.append('\n').append(key).append(" = ").append(ConfigManager.displayValue(config.get(key)));
         }
         source.sendSuccess(() -> Component.literal(text.toString()), false);
         return 1;
+    }
+
+    private static int status(CommandSourceStack source, ConfigManager config) {
+        source.sendSuccess(() -> Component.literal(statusLine(config)), false);
+        return 1;
+    }
+
+    public static String statusLine(ConfigManager config) {
+        return new SwiftSettings(config).statusLine(config.loadError());
     }
 
     private static int set(

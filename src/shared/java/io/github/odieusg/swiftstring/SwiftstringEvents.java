@@ -21,6 +21,7 @@ public final class SwiftstringEvents {
                     + " config could not be loaded, using defaults until it is fixed and reloaded: {}", configError);
         }
         SwiftstringRuntime.init(config);
+        LogUtils.getLogger().info(SwiftstringCommands.statusLine(config));
         return config;
     }
 
