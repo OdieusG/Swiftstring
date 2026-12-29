@@ -24,10 +24,15 @@ abstract class LivingEntityDrawMixin {
     @Unique
     private final float[] swiftstring$carry = new float[1];
 
+    /** Use duration seen last tick; on Minecraft 1.21.1 to 1.21.4 a crossbow's depends on its charge time. */
+    @Unique
+    private int swiftstring$lastDuration;
+
     @Inject(method = "startUsingItem", at = @At("HEAD"))
     private void swiftstring$startDraw(InteractionHand hand, CallbackInfo ci) {
         LivingEntity self = (LivingEntity) (Object) this;
         swiftstring$carry[0] = 0F;
+        swiftstring$lastDuration = 0;
         if (self instanceof ServerPlayer player && !self.isUsingItem()) {
             ItemStack stack = self.getItemInHand(hand);
             if (stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem) {
@@ -39,12 +44,23 @@ abstract class LivingEntityDrawMixin {
     @Inject(method = "updateUsingItem", at = @At("RETURN"))
     private void swiftstring$speedUp(ItemStack stack, CallbackInfo ci) {
         LivingEntity self = (LivingEntity) (Object) this;
-        if (!self.isUsingItem() || useItemRemaining <= 1) {
+        if (!self.isUsingItem()) {
+            swiftstring$lastDuration = 0;
+            return;
+        }
+        // The charge enchantment can arrive (or leave) mid-draw. Where the use duration follows the charge
+        // time, shift the remaining ticks with it so the ticks already drawn still count.
+        int duration = stack.getUseDuration(self);
+        if (swiftstring$lastDuration > 0 && duration != swiftstring$lastDuration) {
+            useItemRemaining += duration - swiftstring$lastDuration;
+        }
+        swiftstring$lastDuration = duration;
+        if (useItemRemaining <= 1) {
             return;
         }
         int extra = DrawSpeed.extraTicks(self, stack, swiftstring$carry);
         if (extra != 0) {
-            useItemRemaining = Math.max(1, Math.min(stack.getUseDuration(self), useItemRemaining - extra));
+            useItemRemaining = Math.max(1, Math.min(duration, useItemRemaining - extra));
         }
     }
 }

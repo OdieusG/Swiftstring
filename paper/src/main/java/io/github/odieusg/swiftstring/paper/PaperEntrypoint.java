@@ -42,6 +42,8 @@ public final class PaperEntrypoint extends JavaPlugin implements Listener {
     private Enchantment bowEnchantment;
     private Enchantment crossbowEnchantment;
     private final Map<UUID, float[]> carry = new HashMap<>();
+    /** Use duration seen last tick; on Minecraft 1.21.1 to 1.21.4 a crossbow's depends on its charge time. */
+    private final Map<UUID, Integer> lastDuration = new HashMap<>();
 
     @Override
     public void onEnable() {
@@ -85,10 +87,14 @@ public final class PaperEntrypoint extends JavaPlugin implements Listener {
                 if (type == Material.BOW || type == Material.CROSSBOW) {
                     using = stack;
                     prepare(stack);
+                    keepDrawnTicks(player, stack);
                     speedUp(player, type, stack);
+                } else {
+                    lastDuration.remove(player.getUniqueId());
                 }
             } else {
                 carry.remove(player.getUniqueId());
+                lastDuration.remove(player.getUniqueId());
             }
             ItemStack[] contents = player.getInventory().getContents();
             for (int slot = 0; slot < contents.length; slot++) {
@@ -101,6 +107,18 @@ public final class PaperEntrypoint extends JavaPlugin implements Listener {
             if (strip(cursor)) {
                 player.setItemOnCursor(cursor);
             }
+        }
+    }
+
+    /**
+     * The charge enchantment can arrive (or leave) mid-draw. Where the use duration follows the charge time
+     * (Minecraft 1.21.1 to 1.21.4), shift the remaining ticks with it so the ticks already drawn still count.
+     */
+    private void keepDrawnTicks(Player player, ItemStack stack) {
+        int duration = stack.getMaxItemUseDuration(player);
+        Integer last = lastDuration.put(player.getUniqueId(), duration);
+        if (last != null && last != duration) {
+            player.setActiveItemRemainingTime(player.getActiveItemRemainingTime() + duration - last);
         }
     }
 
@@ -199,9 +217,13 @@ public final class PaperEntrypoint extends JavaPlugin implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    // Right-clicks at the air arrive as "cancelled" events, so this checks the item-use result instead.
+    @EventHandler(priority = EventPriority.MONITOR)
     public void onInteract(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) {
+            return;
+        }
+        if (event.useItemInHand() == org.bukkit.event.Event.Result.DENY || event.getPlayer().hasActiveItem()) {
             return;
         }
         EquipmentSlot hand = event.getHand();
@@ -226,6 +248,7 @@ public final class PaperEntrypoint extends JavaPlugin implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         carry.remove(event.getPlayer().getUniqueId());
+        lastDuration.remove(event.getPlayer().getUniqueId());
         stripAll(event.getPlayer());
     }
 
