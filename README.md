@@ -4,8 +4,8 @@ A Minecraft mod for Paper, Fabric, NeoForge and Forge (Minecraft 1.21.1 to 26.4.
 
 ## What it does
 
-- **Bows:** a full-power shot after `bow_draw_ticks` instead of vanilla's 20 ticks (1 second). Default: 10 ticks (half a second).
-- **Crossbows:** loaded after `crossbow_charge_ticks` instead of vanilla's 25 ticks (1.25 seconds). Default: 12 ticks. Quick Charge still makes it faster by the same share as in vanilla.
+- **Bows:** a full-power shot after `bow_draw_ticks` instead of vanilla's 20 ticks (1 second). Default: 4 ticks (a fifth of a second).
+- **Crossbows:** loaded after `crossbow_charge_ticks` instead of vanilla's 25 ticks (1.25 seconds). Default: 5 ticks. Quick Charge still makes it faster by the same share as in vanilla.
 - A crossbow loads the moment it is charged, while the player still holds it, as in Minecraft 1.21.5 and later (on Fabric, NeoForge and Forge this also applies to 1.21.1 to 1.21.4).
 - **Rapid fire (off by default):** with `crossbow_hold_to_fire = true`, a player who keeps the use button held fires the crossbow as soon as it is loaded, and it starts loading again. Arrows, Multishot and durability work as in vanilla.
 - Only players are affected by default; skeletons, pillagers and other mobs shoot at vanilla speed. Set `affect_mobs = true` to speed them up too.
@@ -27,8 +27,8 @@ Fabric, NeoForge and Forge create `config/swiftstring.toml`. Paper creates `plug
 ```toml
 [swiftstring]
 enabled = true
-bow_draw_ticks = 10
-crossbow_charge_ticks = 12
+bow_draw_ticks = 4
+crossbow_charge_ticks = 5
 sync_to_clients = true
 crossbow_pull_for_everyone = true
 crossbow_hold_to_fire = false

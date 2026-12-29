@@ -12,6 +12,7 @@ import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -29,9 +30,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
+    /**
+     * Game tick the current bow draw started on, or NO_DRAW. Forge and NeoForge write the remaining
+     * ticks they read back into the entity each tick (their item-use tick event), so the time held
+     * must come from here, not from that number, or a faster draw would speed itself up every tick.
+     */
+    @Unique
+    private static final int NO_DRAW = Integer.MIN_VALUE;
+    @Unique
+    private int swiftstring$drawStart = NO_DRAW;
+
     @Inject(method = "startUsingItem", at = @At("HEAD"))
     private void swiftstring$startDraw(InteractionHand hand, CallbackInfo ci) {
         LivingEntity self = (LivingEntity) (Object) this;
+        swiftstring$drawStart = NO_DRAW;
         if (self instanceof ServerPlayer player && !self.isUsingItem()) {
             ItemStack stack = self.getItemInHand(hand);
             if (stack.getItem() instanceof CrossbowItem) {
@@ -43,6 +55,7 @@ public abstract class LivingEntityMixin {
     @Inject(method = "stopUsingItem", at = @At("HEAD"))
     private void swiftstring$endDraw(CallbackInfo ci) {
         LivingEntity self = (LivingEntity) (Object) this;
+        swiftstring$drawStart = NO_DRAW;
         if (self instanceof ServerPlayer) {
             CrossbowPull.strip(self.getUseItem());
         }
@@ -53,15 +66,19 @@ public abstract class LivingEntityMixin {
         LivingEntity self = (LivingEntity) (Object) this;
         ItemStack using = self.getUseItem();
         if (using.isEmpty() || !(using.getItem() instanceof BowItem)) {
+            swiftstring$drawStart = NO_DRAW;
             return;
+        }
+        int duration = using.getUseDuration(self);
+        if (swiftstring$drawStart == NO_DRAW) {
+            // First look at this draw: work out when it started from the game's own count.
+            swiftstring$drawStart = self.tickCount - Math.max(0, duration - cir.getReturnValue());
         }
         DrawTimes times = SwiftstringRuntime.times(self.level().isClientSide());
         if (!times.appliesTo(self instanceof Player) || times.bowDrawTicks() == DrawMath.VANILLA_BOW_DRAW_TICKS) {
             return;
         }
-        int remaining = cir.getReturnValue();
-        int duration = using.getUseDuration(self);
-        int held = duration - remaining;
+        int held = self.tickCount - swiftstring$drawStart;
         if (held <= 0) {
             return;
         }

@@ -4,8 +4,8 @@ package io.github.odieusg.swiftstring.core;
 public final class DrawMath {
     public static final int VANILLA_BOW_DRAW_TICKS = 20;
     public static final int VANILLA_CROSSBOW_CHARGE_TICKS = 25;
-    public static final int DEFAULT_BOW_DRAW_TICKS = 10;
-    public static final int DEFAULT_CROSSBOW_CHARGE_TICKS = 12;
+    public static final int DEFAULT_BOW_DRAW_TICKS = 4;
+    public static final int DEFAULT_CROSSBOW_CHARGE_TICKS = 5;
 
     private DrawMath() {
     }
