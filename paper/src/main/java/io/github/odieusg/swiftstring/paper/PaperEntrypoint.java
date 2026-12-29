@@ -31,6 +31,7 @@ public final class PaperEntrypoint extends JavaPlugin implements TabExecutor {
                     + " config could not be loaded, using defaults until it is fixed and reloaded: " + configError);
         }
         settings = new SwiftSettings(config);
+        getServer().getScheduler().runTaskTimer(this, new PaperDrawTask(settings, getServer()), 1L, 1L);
 
         PluginCommand command = getCommand(Swiftstring.MOD_ID);
         if (command == null) {

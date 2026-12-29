@@ -1,2 +1,73 @@
 # Swiftstring
-Swiftstring: toggleable faster draw and charge for bows and crossbows, with a configurable time. Paper, Fabric, NeoForge and Forge, 1.21.1 to 26.4.1.
+
+A Minecraft mod for Paper, Fabric, NeoForge and Forge (Minecraft 1.21.1 to 26.4.1) that makes bows draw and crossbows load faster, with the time set by the server. It can be turned on and off. On a server, players don't need to install anything.
+
+## What it does
+
+- **Bows:** a full-power shot after `bow_draw_ticks` instead of vanilla's 20 ticks (1 second). Default: 10 ticks (half a second).
+- **Crossbows:** loaded after `crossbow_charge_ticks` instead of vanilla's 25 ticks (1.25 seconds). Default: 12 ticks. Quick Charge still makes it faster by the same share as in vanilla.
+- A crossbow loads the moment it is charged, while the player still holds it, as in Minecraft 1.21.5 and later (on Fabric, NeoForge and Forge this also applies to 1.21.1 to 1.21.4).
+- Only players are affected; skeletons and pillagers keep their vanilla timing.
+
+## Configuration
+
+Fabric, NeoForge and Forge create `config/swiftstring.toml`. Paper creates `plugins/Swiftstring/config.toml`.
+
+```toml
+[swiftstring]
+enabled = true
+bow_draw_ticks = 10
+crossbow_charge_ticks = 12
+sync_to_clients = true
+```
+
+Operators can see every setting with `/swiftstring`, change one with `/swiftstring set <section.key> <value>` (for example `/swiftstring set swiftstring.bow_draw_ticks 8`) and reload the file with `/swiftstring reload`. Changes apply immediately; invalid values are rejected without replacing the current configuration. 20 ticks = 1 second.
+
+## Downloads
+
+Every jar is attached to the [GitHub releases](https://github.com/OdieusG/Swiftstring/releases). Pick the one for your server type and Minecraft version; each jar's name says both. Each release also has a zip per server type (`swiftstring-paper-1.0.zip` and so on) and `swiftstring-all-1.0.zip` with every jar, each with a readme saying which jar fits which version.
+
+| Jar | Server type | Minecraft |
+|---|---|---|
+| `swiftstring-paper-1.0+1.21.1-26.4.1.jar` | Paper | 1.21.1 to 26.4.1 |
+| `swiftstring-fabric-1.0+1.21.1.jar` | Fabric | 1.21.1 |
+| `swiftstring-fabric-1.0+1.21.2-1.21.4.jar` | Fabric | 1.21.2 to 1.21.4 |
+| `swiftstring-fabric-1.0+1.21.5-1.21.8.jar` | Fabric | 1.21.5 to 1.21.8 |
+| `swiftstring-fabric-1.0+1.21.9-1.21.10.jar` | Fabric | 1.21.9 to 1.21.10 |
+| `swiftstring-fabric-1.0+1.21.11.jar` | Fabric | 1.21.11 |
+| `swiftstring-fabric-1.0+26.1-26.1.2.jar` | Fabric | 26.1 to 26.1.2 |
+| `swiftstring-fabric-1.0+26.2.jar` | Fabric | 26.2 |
+| `swiftstring-fabric-1.0+26.3.jar` | Fabric | 26.3 |
+| `swiftstring-fabric-1.0+26.4-26.4.1.jar` | Fabric | 26.4 to 26.4.1 |
+| `swiftstring-neoforge-1.0+1.21.1.jar` | NeoForge | 1.21.1 |
+| `swiftstring-neoforge-1.0+1.21.2-1.21.4.jar` | NeoForge | 1.21.2 to 1.21.4 |
+| `swiftstring-neoforge-1.0+1.21.5-1.21.8.jar` | NeoForge | 1.21.5 to 1.21.8 |
+| `swiftstring-neoforge-1.0+1.21.9-1.21.10.jar` | NeoForge | 1.21.9 to 1.21.10 |
+| `swiftstring-neoforge-1.0+1.21.11.jar` | NeoForge | 1.21.11 |
+| `swiftstring-neoforge-1.0+26.1-26.1.2.jar` | NeoForge | 26.1 to 26.1.2 |
+| `swiftstring-neoforge-1.0+26.2.jar` | NeoForge | 26.2 |
+| `swiftstring-neoforge-1.0+26.3.jar` | NeoForge | 26.3 |
+| `swiftstring-neoforge-1.0+26.4-26.4.1.jar` | NeoForge | 26.4 to 26.4.1 |
+| `swiftstring-forge-1.0+1.21.1.jar` | Forge | 1.21.1 |
+| `swiftstring-forge-1.0+1.21.2-1.21.4.jar` | Forge | 1.21.2 to 1.21.4 |
+| `swiftstring-forge-1.0+1.21.5.jar` | Forge | 1.21.5 |
+| `swiftstring-forge-1.0+1.21.6-1.21.8.jar` | Forge | 1.21.6 to 1.21.8 |
+| `swiftstring-forge-1.0+1.21.9-1.21.10.jar` | Forge | 1.21.9 to 1.21.10 |
+| `swiftstring-forge-1.0+1.21.11.jar` | Forge | 1.21.11 |
+| `swiftstring-forge-1.0+26.1-26.1.2.jar` | Forge | 26.1 to 26.1.2 |
+| `swiftstring-forge-1.0+26.2.jar` | Forge | 26.2 |
+| `swiftstring-forge-1.0+26.3.jar` | Forge | 26.3 |
+| `swiftstring-forge-1.0+26.4-26.4.1.jar` | Forge | 26.4 to 26.4.1 |
+
+- **Paper:** put the jar in the server's `plugins` folder.
+- **Fabric:** put the jar in `mods`, together with Fabric API for the same Minecraft version. Needs Fabric Loader 0.20.1 or newer.
+- **NeoForge:** put the jar in `mods`.
+- **Forge:** put the jar in `mods`.
+
+Players don't install anything. Minecraft 1.21.x servers run on Java 21; 26.x servers need Java 25.
+
+## Building
+
+`./gradlew release` builds every jar into `build/release`.
+
+Publishing a release on GitHub runs the **Release jars** workflow, which builds every jar and attaches it to that release. It can also be run by hand from the Actions tab for an existing release tag.
