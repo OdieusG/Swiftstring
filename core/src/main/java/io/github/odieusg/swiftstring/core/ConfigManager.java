@@ -298,6 +298,9 @@ public final class ConfigManager {
         addBoolean(settings, "crossbow_pull_for_everyone", true,
                 "Show the faster crossbow pull to players who don't have the mod too (Minecraft 1.21.5 and later),"
                         + " with a hidden enchantment that is only on the crossbow while it charges.");
+        addBoolean(settings, "crossbow_hold_to_fire", false,
+                "Rapid fire: a player who keeps the use button held fires the crossbow as soon as it is loaded,"
+                        + " and it starts loading again. Off: a loaded crossbow waits for the next click, as in vanilla.");
         addBoolean(settings, "affect_mobs", false,
                 "Also speed up bows and crossbows used by mobs such as skeletons and pillagers."
                         + " Off: mobs shoot at vanilla speed while players are fast.");

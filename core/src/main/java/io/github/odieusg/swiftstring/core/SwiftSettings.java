@@ -15,6 +15,7 @@ public final class SwiftSettings {
     public boolean syncToClients() { return bool("sync_to_clients"); }
     public boolean crossbowPullForEveryone() { return bool("crossbow_pull_for_everyone"); }
     public boolean affectMobs() { return bool("affect_mobs"); }
+    public boolean crossbowHoldToFire() { return bool("crossbow_hold_to_fire"); }
 
     /** The values a client needs, or {@link DrawTimes#VANILLA} when the feature is off. */
     public DrawTimes drawTimes() {

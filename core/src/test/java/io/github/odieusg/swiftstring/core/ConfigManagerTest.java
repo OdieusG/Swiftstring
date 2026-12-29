@@ -34,6 +34,7 @@ class ConfigManagerTest {
         assertTrue(contents.contains("sync_to_clients = true"));
         assertTrue(contents.contains("crossbow_pull_for_everyone = true"));
         assertTrue(contents.contains("affect_mobs = false"));
+        assertTrue(contents.contains("crossbow_hold_to_fire = false"));
     }
 
     @Test

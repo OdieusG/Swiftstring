@@ -51,6 +51,9 @@ final class PaperDrawTask implements Runnable {
         }
         DrawTimes times = settings.drawTimes();
         for (Player player : server.getOnlinePlayers()) {
+            if (settings.crossbowHoldToFire() && holdToFire(player)) {
+                continue;
+            }
             speedUp(player, times, seen);
         }
         if (times.affectMobs()) {
@@ -94,6 +97,45 @@ final class PaperDrawTask implements Runnable {
             entity.setActiveItemRemainingTime(total - wanted);
         }
         draws.put(entity.getUniqueId(), new Draw(type, real, Math.max(wanted, used)));
+        if (crossbow && entity instanceof Player player && settings.crossbowHoldToFire() && !loadsWhileHeld()
+                && Math.max(wanted, used) >= vanillaChargeTicks(item)) {
+            // Minecraft 1.21.1 to 1.21.4 only load a crossbow when it is let go, so let go for the player.
+            release(player);
+        }
+    }
+
+    /**
+     * Rapid fire: a crossbow that is loaded while the use button is still held stops being drawn.
+     * The player's game then uses it again (the button is still down), which fires it the normal way.
+     */
+    private boolean holdToFire(Player player) {
+        ItemStack item = player.getActiveItem();
+        if (!player.isHandRaised() || item == null || item.getType() != Material.CROSSBOW || !PaperCrossbowPull.isCharged(item)) {
+            return false;
+        }
+        player.clearActiveItem();
+        draws.remove(player.getUniqueId());
+        return true;
+    }
+
+    private boolean loadsWhileHeld() {
+        return PaperCrossbowPull.supported(server.getMinecraftVersion());
+    }
+
+    private static int vanillaChargeTicks(ItemStack item) {
+        int quickCharge = item.getEnchantmentLevel(org.bukkit.enchantments.Enchantment.QUICK_CHARGE);
+        return Math.max(1, (int) Math.floor((1.25F - 0.25F * quickCharge) * 20.0F));
+    }
+
+    /** Lets go of the item as if the player released the button (Paper runs with Mojang's names). */
+    private void release(Player player) {
+        try {
+            Object handle = player.getClass().getMethod("getHandle").invoke(player);
+            handle.getClass().getMethod("releaseUsingItem").invoke(handle);
+            draws.remove(player.getUniqueId());
+        } catch (ReflectiveOperationException | RuntimeException exception) {
+            // Not available: the crossbow loads when the player lets go, as in vanilla.
+        }
     }
 
     /** Crossbow ticks held, stretched so the configured ticks count as vanilla's 25. */
