@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.odieusg.swiftstring.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CrossbowItemAccessor",
+    "CrossbowItemMixin",
+    "ItemEntityMixin",
+    "LivingEntityMixin",
+    "PlayerListMixin",
+    "ServerPlayerMixin"
+  ],
+  "client": [
+    "client.ClientCommonPacketListenerImplMixin",
+    "client.ClientPacketListenerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

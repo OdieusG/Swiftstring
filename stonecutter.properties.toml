@@ -1,0 +1,146 @@
+deps.fabric_loader = "0.20.1"
+
+# src.shared / src.forge: borrow another version's src/versions/<v>/{shared,forge} code when it is the same.
+
+["1.21.1"]
+mc.min = "1.21.1"
+mc.max = "1.21.1"
+
+[fabric."1.21.1"]
+deps.fabric_api = "0.116.19+1.21.1"
+
+[neoforge."1.21.1"]
+deps.neo_loader = "21.1.269"
+
+[forge."1.21.1"]
+deps.forge = "52.1.22"
+
+["1.21.4"]
+src.shared = "1.21.1"
+src.forge = "1.21.1"
+mc.min = "1.21.2"
+mc.max = "1.21.4"
+
+[fabric."1.21.4"]
+deps.fabric_api = "0.119.4+1.21.4"
+
+[neoforge."1.21.4"]
+deps.neo_loader = "21.4.161"
+
+[forge."1.21.4"]
+deps.forge = "54.1.22"
+
+["1.21.5"]
+src.shared = "1.21.1"
+src.forge = "1.21.1"
+mc.min = "1.21.5"
+mc.max = "1.21.5"
+# Forge only: its own node because Forge 1.21.5 still has the older event bus.
+
+[forge."1.21.5"]
+deps.forge = "55.1.18"
+
+["1.21.8"]
+src.shared = "1.21.1"
+mc.min = "1.21.5"
+mc.max = "1.21.8"
+
+[fabric."1.21.8"]
+deps.fabric_api = "0.136.1+1.21.8"
+
+[neoforge."1.21.8"]
+deps.neo_loader = "21.8.57"
+
+[forge."1.21.8"]
+deps.forge = "58.1.26"
+# Forge for 1.21.5 uses the older event bus, so it gets its own jar (node 1.21.5).
+mc.min = "1.21.6"
+
+["1.21.10"]
+src.shared = "1.21.1"
+src.forge = "1.21.8"
+mc.min = "1.21.9"
+mc.max = "1.21.10"
+
+[fabric."1.21.10"]
+deps.fabric_api = "0.138.4+1.21.10"
+
+[neoforge."1.21.10"]
+deps.neo_loader = "21.10.64"
+
+[forge."1.21.10"]
+deps.forge = "60.1.18"
+
+["1.21.11"]
+src.forge = "1.21.8"
+mc.min = "1.21.11"
+mc.max = "1.21.11"
+
+[fabric."1.21.11"]
+deps.fabric_api = "0.141.7+1.21.11"
+
+[neoforge."1.21.11"]
+deps.neo_loader = "21.11.48"
+
+[forge."1.21.11"]
+deps.forge = "61.2.6"
+
+["26.1.2"]
+src.shared = "1.21.11"
+src.forge = "1.21.8"
+mc.min = "26.1"
+mc.max = "26.1.2"
+
+[fabric."26.1.2"]
+deps.fabric_api = "0.155.5+26.1.2"
+
+[neoforge."26.1.2"]
+deps.neo_loader = "26.1.2.130"
+
+[forge."26.1.2"]
+deps.forge = "64.1.8"
+
+["26.2"]
+src.shared = "1.21.11"
+src.forge = "1.21.8"
+mc.min = "26.2"
+mc.max = "26.2"
+
+[fabric."26.2"]
+deps.fabric_api = "0.161.2+26.2"
+
+[neoforge."26.2"]
+deps.neo_loader = "26.2.0.95"
+
+[forge."26.2"]
+deps.forge = "65.1.10"
+
+["26.3"]
+src.shared = "1.21.11"
+src.forge = "1.21.8"
+mc.min = "26.3"
+mc.max = "26.3"
+
+[fabric."26.3"]
+deps.fabric_api = "0.170.0+26.3"
+
+[neoforge."26.3"]
+deps.neo_loader = "26.3.0.119"
+
+[forge."26.3"]
+deps.forge = "66.1.13"
+
+["26.4.1"]
+src.forge = "1.21.8"
+mc.min = "26.4"
+mc.max = "26.4.1"
+
+[fabric."26.4.1"]
+deps.fabric_api = "0.170.1+26.4.1"
+
+[neoforge."26.4.1"]
+deps.neo_loader = "26.4.1.7-beta"
+
+[forge."26.4.1"]
+deps.forge = "68.0.2"
+
