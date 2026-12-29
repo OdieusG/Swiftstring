@@ -30,7 +30,7 @@ class ConfigManagerTest {
         assertTrue(contents.startsWith("[swiftstring]\n"));
         assertTrue(contents.contains("enabled = true"));
         assertTrue(contents.contains("bow_draw_ticks = 4"));
-        assertTrue(contents.contains("crossbow_charge_ticks = 5"));
+        assertTrue(contents.contains("crossbow_charge_ticks = 2"));
         assertTrue(contents.contains("sync_to_clients = true"));
         assertTrue(contents.contains("crossbow_pull_for_everyone = true"));
         assertTrue(contents.contains("affect_mobs = false"));
@@ -46,8 +46,8 @@ class ConfigManagerTest {
         assertNull(config.loadOrCreate());
         assertEquals(7L, config.get("swiftstring.bow_draw_ticks"));
         // Missing keys get their defaults and are written back.
-        assertEquals(5L, config.get("swiftstring.crossbow_charge_ticks"));
-        assertTrue(Files.readString(file).contains("crossbow_charge_ticks = 5"));
+        assertEquals(2L, config.get("swiftstring.crossbow_charge_ticks"));
+        assertTrue(Files.readString(file).contains("crossbow_charge_ticks = 2"));
     }
 
     @Test

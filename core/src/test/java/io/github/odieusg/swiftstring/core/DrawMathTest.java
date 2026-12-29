@@ -27,6 +27,12 @@ class DrawMathTest {
         assertEquals(12, DrawMath.scaledCrossbowCharge(25, 12));
         // Quick Charge III (10 vanilla ticks) keeps its 40% share: 4.8 rounds to 5.
         assertEquals(5, DrawMath.scaledCrossbowCharge(10, 12));
+        // The default 2 ticks: plain 25 becomes 2, Quick Charge III's 10 becomes 1 (0.8 rounds up), and the
+        // hidden enchantment's level for it stays in range.
+        assertEquals(2, DrawMath.scaledCrossbowCharge(25, 2));
+        assertEquals(1, DrawMath.scaledCrossbowCharge(10, 2));
+        assertEquals(28, DrawMath.crossbowLevel(25, 2));
+        assertEquals(42, DrawMath.crossbowLevel(10, 1));
         // Never below one tick.
         assertEquals(1, DrawMath.scaledCrossbowCharge(10, 1));
     }
